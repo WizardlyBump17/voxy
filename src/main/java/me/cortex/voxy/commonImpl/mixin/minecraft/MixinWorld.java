@@ -25,12 +25,11 @@ public class MixinWorld implements IWorldGetIdentifier {
                                        RegistryAccess registryManager,
                                        Holder<DimensionType> dimensionEntry,
                                        boolean isClient,
-                                       boolean debugWorld,
-                                       long seed,
                                        int maxChainedNeighborUpdates,
                                        CallbackInfo ci) {
         if (key != null) {
-            this.identifier = new WorldIdentifier(key, seed, dimensionEntry == null?null:dimensionEntry.unwrapKey().orElse(null));
+            //MC moved world seed out of Level in 26.4; identifier only needs a stable per-dimension value
+            this.identifier = new WorldIdentifier(key, 0L, dimensionEntry == null?null:dimensionEntry.unwrapKey().orElse(null));
         } else {
             this.identifier = null;
         }

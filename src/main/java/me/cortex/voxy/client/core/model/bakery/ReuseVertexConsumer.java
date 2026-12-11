@@ -111,6 +111,11 @@ public final class ReuseVertexConsumer implements VertexConsumer {
         //TODO: FIXME: this is wrong, e.g. stuff becomes conditionally shaded, e.g. the shade comes from the override pretty sure
         this.anyShaded |= quad.materialInfo().shadeDirectionOverride() == null;
         this.anyDarkendTex |= quad.materialInfo().sprite().contents().mipmapStrategy == MipmapStrategy.DARK_CUTOUT;
+        return this.quadRaw(quad, metadata);
+    }
+
+    //Adds a quad without inspecting its material info (e.g. fluid quads which have no material info)
+    public ReuseVertexConsumer quadRaw(BakedQuad quad, int metadata) {
         this.ensureCanPut();
         for (int i = 0; i < 4; i++) {
             var pos = quad.position(i);
